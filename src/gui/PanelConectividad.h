@@ -6,8 +6,8 @@
 
 #include "gui/PanelBase.h"
 
-// Panel de conectividad. Recorridos BFS y DFS y componentes conexas.
-// Mas adelante se agregan puentes y puntos de articulacion (Tarjan).
+// Panel de conectividad. Recorridos BFS y DFS, componentes conexas,
+// puentes y puntos de articulacion (Tarjan).
 class PanelConectividad : public PanelBase {
     Q_OBJECT
 
@@ -18,6 +18,7 @@ public:
 private slots:
     void alRecorrer();
     void alCalcularComponentes();
+    void alAnalizarCriticos();
 
 private:
     void construirControles();
@@ -27,6 +28,7 @@ private:
     QComboBox* comboTipoRecorrido = nullptr;  // BFS o DFS
     QPushButton* botonRecorrer = nullptr;
     QPushButton* botonComponentes = nullptr;
+    QPushButton* botonCriticos = nullptr;
 };
 
 #endif

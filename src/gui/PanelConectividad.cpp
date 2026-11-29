@@ -6,6 +6,7 @@
 
 namespace {
 const QColor COLOR_VISITADO(30, 160, 120);
+const QColor COLOR_CRITICO(210, 50, 50);
 
 // Un color por componente. Si hay mas componentes que colores se repiten
 const QColor COLORES_COMPONENTES[] = {QColor(30, 160, 120), QColor(220, 120, 30),
@@ -25,6 +26,7 @@ void PanelConectividad::construirControles() {
     comboTipoRecorrido->addItem("DFS (profundidad)");
     botonRecorrer = new QPushButton("Recorrer desde el origen");
     botonComponentes = new QPushButton("Calcular componentes conexas");
+    botonCriticos = new QPushButton("Buscar puentes y articulaciones");
 
     QGroupBox* grupoRecorrido = new QGroupBox("Recorrido");
     QFormLayout* formulario = new QFormLayout(grupoRecorrido);
@@ -36,14 +38,20 @@ void PanelConectividad::construirControles() {
     QVBoxLayout* columnaComponentes = new QVBoxLayout(grupoComponentes);
     columnaComponentes->addWidget(botonComponentes);
 
+    QGroupBox* grupoCriticos = new QGroupBox("Puntos criticos (Tarjan)");
+    QVBoxLayout* columnaCriticos = new QVBoxLayout(grupoCriticos);
+    columnaCriticos->addWidget(botonCriticos);
+
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->addWidget(grupoRecorrido);
     layout->addWidget(grupoComponentes);
+    layout->addWidget(grupoCriticos);
     layout->addStretch();
 
     connect(botonRecorrer, &QPushButton::clicked, this, &PanelConectividad::alRecorrer);
     connect(botonComponentes, &QPushButton::clicked, this,
             &PanelConectividad::alCalcularComponentes);
+    connect(botonCriticos, &QPushButton::clicked, this, &PanelConectividad::alAnalizarCriticos);
 }
 
 void PanelConectividad::actualizar() {
@@ -82,4 +90,23 @@ void PanelConectividad::alCalcularComponentes() {
     }
     emit textoGenerado(QString::fromStdString(
         sistema.getReportesRed().textoComponentes(sistema.getGrafo(), resultado)));
+}
+
+void PanelConectividad::alAnalizarCriticos() {
+    if (!sistema.hayDatos()) {
+        emit textoGenerado("Primero cargue los datos desde Archivo > Cargar CSV.");
+        return;
+    }
+    ResultadoCriticos criticos = sistema.analizarCriticos();
+
+    // Articulaciones y puentes en rojo
+    std::vector<int> aristasPuente;
+    for (const InfoPuente& puente : criticos.puentes) {
+        aristasPuente.push_back(puente.arista);
+    }
+    emit resaltadoLimpiado();
+    emit aristasResaltadas(aristasPuente, COLOR_CRITICO);
+    emit verticesResaltados(criticos.articulaciones, COLOR_CRITICO);
+    emit textoGenerado(QString::fromStdString(
+        sistema.getReportesRed().textoCriticos(sistema.getGrafo(), criticos)));
 }
