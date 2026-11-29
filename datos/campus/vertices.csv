@@ -1,0 +1,16 @@
+id,name,x,y,type,priority
+ADM,Administracion,10,10,edificio,alta
+BIB,Biblioteca,16,12,edificio,alta
+SOD,Soda,13,16,edificio,media
+AUD,Auditorio,20,16,edificio,media
+LAB1,Laboratorio 1,24,10,edificio,alta
+LAB2,Laboratorio 2,28,13,edificio,media
+SUB,Subestacion,32,9,critico,alta
+TAN,Tanque de agua,38,8,critico,alta
+GIM,Gimnasio,8,20,edificio,baja
+PIS,Piscina,4,24,edificio,baja
+RES1,Residencias 1,16,24,edificio,media
+RES2,Residencias 2,22,26,edificio,media
+PAR,Parqueo,26,20,cruce,baja
+PORT,Porton principal,30,24,cruce,alta
+CAP,Capilla,14,4,edificio,baja
