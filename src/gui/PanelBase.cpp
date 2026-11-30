@@ -1,3 +1,7 @@
+// ============================================================
+// PanelBase.cpp  -  funciones comunes de los paneles
+// ============================================================
+
 #include "gui/PanelBase.h"
 
 PanelBase::PanelBase(SistemaRed& pSistema, QWidget* pPadre)

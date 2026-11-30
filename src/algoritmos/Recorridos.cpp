@@ -1,3 +1,7 @@
+// ============================================================
+// Recorridos.cpp  -  implementacion de BFS, DFS y componentes conexas
+// ============================================================
+
 #include "algoritmos/Recorridos.h"
 
 #include <queue>

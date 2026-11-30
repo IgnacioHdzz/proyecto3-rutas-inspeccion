@@ -1,3 +1,7 @@
+// ============================================================
+// VentanaPrincipal.cpp  -  armado de la ventana y conexion de los paneles
+// ============================================================
+
 #include "gui/VentanaPrincipal.h"
 
 #include <QFileDialog>
@@ -18,7 +22,7 @@ VentanaPrincipal::VentanaPrincipal(QWidget* pPadre) : QMainWindow(pPadre) {
     construirMenu();
     construirLayout();
 
-    // Cada panel se agrega aqui con agregarPanel cuando su parte este lista
+    // Una pestana por cada parte del proyecto
     agregarPanel(new PanelConectividad(sistema), "Conectividad");
     agregarPanel(new PanelRuteo(sistema), "Ruteo");
     agregarPanel(new PanelMST(sistema), "MST");

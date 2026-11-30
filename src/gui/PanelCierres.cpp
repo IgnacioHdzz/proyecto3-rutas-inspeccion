@@ -1,3 +1,7 @@
+// ============================================================
+// PanelCierres.cpp  -  pestana de simulacion de cierres
+// ============================================================
+
 #include "gui/PanelCierres.h"
 
 #include <QFormLayout>
@@ -5,6 +9,7 @@
 #include <QLabel>
 #include <QVBoxLayout>
 
+// Colores de la ruta original, la nueva y las aristas cerradas.
 namespace {
 const QColor COLOR_ORIGINAL(150, 150, 150);
 const QColor COLOR_NUEVA(40, 110, 220);
@@ -92,6 +97,7 @@ void PanelCierres::alSimular() {
         emit textoGenerado("Primero cargue los datos desde Archivo > Cargar CSV.");
         return;
     }
+    // Indices de las aristas que el usuario marco en la lista.
     std::vector<int> marcadas;
     for (int i = 0; i < listaAristas->count(); i++) {
         QListWidgetItem* item = listaAristas->item(i);

@@ -1,3 +1,12 @@
+// PanelCierres.h - pestana "Cierres".
+//
+// Muestra la lista de aristas que se pueden cerrar (can_close = true) con una
+// casilla cada una. El usuario marca las que quiere cerrar, elige origen,
+// destino, algoritmo y criterio, y el panel muestra la ruta antes y despues
+// del cierre con el desvio (cambio de costo, longitud y tiempo).
+// En el mapa: gris la ruta original, azul la nueva y rojo las cerradas.
+// Los cierres quedan aplicados hasta que se presiona "Reabrir todas".
+
 #ifndef PANELCIERRES_H
 #define PANELCIERRES_H
 
@@ -7,8 +16,6 @@
 
 #include "gui/PanelBase.h"
 
-// Panel de simulacion de cierres. Lista de aristas cerrables con casillas,
-// origen y destino de la ruta a evaluar, y boton para reabrir todo.
 class PanelCierres : public PanelBase {
     Q_OBJECT
 
@@ -22,6 +29,7 @@ private slots:
 
 private:
     void construirControles();
+    // Llena la lista con las aristas cerrables y marca las que ya estan cerradas.
     void llenarListaAristas();
 
     QListWidget* listaAristas = nullptr;  // solo las que tienen can_close = true

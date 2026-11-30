@@ -1,3 +1,7 @@
+// ============================================================
+// PanelReportes.cpp  -  pestana del top-k de elementos criticos
+// ============================================================
+
 #include "gui/PanelReportes.h"
 
 #include <QFormLayout>
@@ -5,6 +9,7 @@
 #include <QLabel>
 #include <QVBoxLayout>
 
+// Color con que se resaltan los elementos criticos.
 namespace {
 const QColor COLOR_CRITICO(210, 50, 50);
 }

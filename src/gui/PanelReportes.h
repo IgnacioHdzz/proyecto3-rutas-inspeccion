@@ -1,3 +1,11 @@
+// PanelReportes.h - pestana "Reportes".
+//
+// Muestra el top-k de elementos criticos, con k elegido por el usuario:
+//   - vertices: puntos de articulacion ordenados por grado;
+//   - puentes: ordenados por el tamano de la parte de la red que dejan
+//     aislada si se quitan.
+// Los elementos del top se resaltan en rojo en el mapa.
+
 #ifndef PANELREPORTES_H
 #define PANELREPORTES_H
 
@@ -6,7 +14,6 @@
 
 #include "gui/PanelBase.h"
 
-// Panel de reportes. Top-k de vertices criticos y de puentes criticos.
 class PanelReportes : public PanelBase {
     Q_OBJECT
 
@@ -20,7 +27,7 @@ private slots:
 private:
     void construirControles();
 
-    QSpinBox* spinK = nullptr;
+    QSpinBox* spinK = nullptr;   // cuantos elementos mostrar (k)
     QPushButton* botonTopVertices = nullptr;
     QPushButton* botonTopPuentes = nullptr;
 };

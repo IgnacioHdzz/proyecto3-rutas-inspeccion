@@ -1,3 +1,7 @@
+// ============================================================
+// AnalizadorCriticos.cpp  -  implementacion de Tarjan
+// ============================================================
+
 #include "algoritmos/AnalizadorCriticos.h"
 
 #include <algorithm>

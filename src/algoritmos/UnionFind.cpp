@@ -1,3 +1,7 @@
+// ============================================================
+// UnionFind.cpp  -  implementacion de Union-Find
+// ============================================================
+
 #include "algoritmos/UnionFind.h"
 
 UnionFind::UnionFind(int pCantidad) : padre(pCantidad), rango(pCantidad, 0), cantidadConjuntos(pCantidad) {

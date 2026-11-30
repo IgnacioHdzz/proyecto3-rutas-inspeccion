@@ -1,9 +1,14 @@
+// ============================================================
+// ReportesRed.cpp  -  top-k de criticos y texto de los reportes de la red
+// ============================================================
+
 #include "servicios/ReportesRed.h"
 
 #include <algorithm>
 #include <iomanip>
 #include <sstream>
 
+// Funciones de ayuda que solo se usan en este archivo.
 namespace {
 
 // "A, B, C" a partir de una lista de indices de vertices
@@ -15,6 +20,7 @@ std::string listaIds(const Grafo& pGrafo, const std::vector<int>& pVertices) {
     return texto.str();
 }
 
+// Un numero con dos decimales.
 std::string numero(double pValor) {
     std::ostringstream texto;
     texto << std::fixed << std::setprecision(2) << pValor;
@@ -26,12 +32,14 @@ std::string delta(double pValor) {
     return (pValor >= 0 ? "+" : "") + numero(pValor);
 }
 
+// Nombre de una arista con los ids de sus extremos: "A - C".
 std::string nombreArista(const Grafo& pGrafo, int pArista) {
     const Arista& arista = pGrafo.getArista(pArista);
     return pGrafo.getVertice(arista.getOrigen()).getId() + " - " +
            pGrafo.getVertice(arista.getDestino()).getId();
 }
 
+// Secuencia de nodos de una ruta: "A -> C -> D".
 std::string secuenciaRuta(const Grafo& pGrafo, const ResultadoRuta& pRuta) {
     std::ostringstream texto;
     for (size_t i = 0; i < pRuta.vertices.size(); i++) {
@@ -40,7 +48,7 @@ std::string secuenciaRuta(const Grafo& pGrafo, const ResultadoRuta& pRuta) {
     return texto.str();
 }
 
-}  // namespace
+}
 
 std::vector<std::pair<int, int>> ReportesRed::topVerticesCriticos(
     const Grafo& pGrafo, const ResultadoCriticos& pCriticos, int pK) const {
@@ -149,7 +157,8 @@ std::string ReportesRed::textoTopPuentes(const Grafo& pGrafo,
     }
     for (size_t i = 0; i < pTop.size(); i++) {
         texto << (i + 1) << ". " << nombreArista(pGrafo, pTop[i].arista) << ", aisla "
-              << pTop[i].tamanoMenor << " vertices del resto (" << pTop[i].tamanoMayor << ")\n";
+              << pTop[i].tamanoMenor << (pTop[i].tamanoMenor == 1 ? " vertice" : " vertices")
+              << " del resto (" << pTop[i].tamanoMayor << ")\n";
     }
     return texto.str();
 }

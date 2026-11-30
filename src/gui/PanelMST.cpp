@@ -1,3 +1,7 @@
+// ============================================================
+// PanelMST.cpp  -  pestana del arbol de expansion minima
+// ============================================================
+
 #include "gui/PanelMST.h"
 
 #include <QFormLayout>
@@ -5,6 +9,7 @@
 #include <QLabel>
 #include <QVBoxLayout>
 
+// Color con que se pinta el MST en el mapa.
 namespace {
 const QColor COLOR_MST(30, 160, 120);
 }
@@ -45,6 +50,7 @@ void PanelMST::alCalcularMST() {
         comboCriterio->currentIndex() == 0 ? CriterioPeso::DISTANCIA : CriterioPeso::TIEMPO;
     ResultadoMST resultado = sistema.calcularMST(criterio);
 
+    // Se limpia el mapa, se pintan las aristas del MST y se muestra el reporte.
     emit resaltadoLimpiado();
     emit aristasResaltadas(resultado.aristas, COLOR_MST);
     emit textoGenerado(QString::fromStdString(

@@ -1,3 +1,7 @@
+// ============================================================
+// VistaGrafo.cpp  -  dibujo del grafo con QGraphicsView
+// ============================================================
+
 #include "gui/VistaGrafo.h"
 
 #include <QGraphicsSimpleTextItem>
@@ -5,6 +9,7 @@
 #include <QWheelEvent>
 #include <algorithm>
 
+// Tamano del dibujo y colores por defecto.
 namespace {
 const double ANCHO_ESCENA = 800.0;
 const double ALTO_ESCENA = 600.0;
@@ -53,6 +58,8 @@ void VistaGrafo::dibujar(const Grafo& pGrafo) {
         return QPointF((pVertice.getX() - minX) * escala, (maxY - pVertice.getY()) * escala);
     };
 
+    // Primero las aristas, para que queden debajo de los vertices.
+    // lineas[i] es el dibujo de la arista i, asi luego se puede resaltar por indice.
     for (int i = 0; i < pGrafo.getCantidadAristas(); i++) {
         const Arista& arista = pGrafo.getArista(i);
         const Vertice& origen = pGrafo.getVertice(arista.getOrigen());
@@ -72,6 +79,7 @@ void VistaGrafo::dibujar(const Grafo& pGrafo) {
         lineas.push_back(linea);
     }
 
+    // Despues los vertices: un circulo con su id al lado.
     for (int i = 0; i < cantidad; i++) {
         const Vertice& vertice = pGrafo.getVertice(i);
         QPointF centro = mapear(vertice);
@@ -118,6 +126,7 @@ void VistaGrafo::resaltarVertices(const std::vector<int>& pVertices, const QColo
     }
 }
 
+// Redibujar desde cero es la forma mas simple de quitar todos los colores.
 void VistaGrafo::limpiarResaltado() {
     if (grafoActual != nullptr) {
         dibujar(*grafoActual);
@@ -129,11 +138,13 @@ void VistaGrafo::resizeEvent(QResizeEvent* pEvento) {
     ajustarVista();
 }
 
+// Zoom con la rueda del mouse: 15 % por paso.
 void VistaGrafo::wheelEvent(QWheelEvent* pEvento) {
     double factor = pEvento->angleDelta().y() > 0 ? 1.15 : 1.0 / 1.15;
     scale(factor, factor);
 }
 
+// Ajusta el zoom para que el grafo completo quepa en la vista.
 void VistaGrafo::ajustarVista() {
     if (!escena->items().isEmpty()) {
         fitInView(escena->itemsBoundingRect().adjusted(-30, -30, 30, 30), Qt::KeepAspectRatio);

@@ -1,3 +1,7 @@
+// ============================================================
+// SimuladorCierres.cpp  -  simulacion de cierres y calculo del desvio
+// ============================================================
+
 #include "servicios/SimuladorCierres.h"
 
 ResultadoDesvio SimuladorCierres::simular(Grafo& pGrafo, const EstrategiaRuteo& pEstrategia,
@@ -10,6 +14,7 @@ ResultadoDesvio SimuladorCierres::simular(Grafo& pGrafo, const EstrategiaRuteo& 
     // Ruta antes de los cierres nuevos
     resultado.original = pEstrategia.calcularRuta(pGrafo, pOrigen, pDestino, pCriterio);
 
+    // Se cierra cada arista marcada. cerrarArista se niega con las no cerrables.
     for (int indice : pAristas) {
         const Arista& arista = pGrafo.getArista(indice);
         std::string nombre = pGrafo.getVertice(arista.getOrigen()).getId() + " - " +

@@ -1,3 +1,7 @@
+// ============================================================
+// PanelConectividad.cpp  -  pestana de recorridos, componentes y criticos
+// ============================================================
+
 #include "gui/PanelConectividad.h"
 
 #include <QFormLayout>

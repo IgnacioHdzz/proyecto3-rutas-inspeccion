@@ -1,3 +1,13 @@
+// PanelBase.h - clase base de todos los paneles (las pestanas de la izquierda).
+//
+// Cada panel le pide los calculos a SistemaRed y avisa a la ventana lo que
+// hay que mostrar por medio de senales de Qt: un texto para el area de
+// reportes, aristas o vertices para resaltar en el mapa, limpiar el resaltado
+// o volver a dibujar el grafo. La VentanaPrincipal conecta esas senales con
+// el mapa y con el area de texto. Asi los paneles no conocen el dibujo del grafo.
+//
+// Tambien tiene las funciones comunes para llenar y leer los combos de vertices.
+
 #ifndef PANELBASE_H
 #define PANELBASE_H
 
@@ -9,10 +19,6 @@
 
 #include "servicios/SistemaRed.h"
 
-// Clase base de todos los paneles de la izquierda.
-// Cada panel pide cosas a SistemaRed y avisa a la ventana con senales
-// (mostrar texto, resaltar en el mapa...). Los paneles no conocen la VistaGrafo.
-// Compartido, ya viene completo.
 class PanelBase : public QWidget {
     Q_OBJECT
 
@@ -24,6 +30,7 @@ public:
     virtual void actualizar() {}
 
 signals:
+    // Senales que escucha la VentanaPrincipal.
     void textoGenerado(const QString& pTexto);
     void aristasResaltadas(const std::vector<int>& pAristas, const QColor& pColor);
     void verticesResaltados(const std::vector<int>& pVertices, const QColor& pColor);
@@ -37,7 +44,7 @@ protected:
     // Id del vertice elegido en un combo llenado con llenarComboVertices
     std::string idSeleccionado(const QComboBox* pCombo) const;
 
-    SistemaRed& sistema;
+    SistemaRed& sistema;   // el mismo para todos los paneles
 };
 
 #endif

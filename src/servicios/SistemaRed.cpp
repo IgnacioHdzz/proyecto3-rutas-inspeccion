@@ -1,9 +1,14 @@
+// ============================================================
+// SistemaRed.cpp  -  implementacion de la fachada del sistema
+// ============================================================
+
 #include "servicios/SistemaRed.h"
 
 #include "algoritmos/AnalizadorCriticos.h"
 #include "algoritmos/RuteoAEstrella.h"
 #include "algoritmos/RuteoDijkstra.h"
 
+// Por defecto las rutas se calculan con Dijkstra.
 SistemaRed::SistemaRed() : estrategia(std::make_unique<RuteoDijkstra>()) {}
 
 ReporteValidacion SistemaRed::cargarDatos(const std::string& pRutaVertices,
@@ -42,6 +47,8 @@ ResultadoCriticos SistemaRed::analizarCriticos() const {
     return analizador.analizar(grafo);
 }
 
+// Cambia la estrategia por la que se pidio. Como todos usan *estrategia,
+// el cambio aplica a ruta, alternativa y cierres sin tocar nada mas.
 void SistemaRed::setAlgoritmo(AlgoritmoRuteo pAlgoritmo) {
     if (pAlgoritmo == AlgoritmoRuteo::DIJKSTRA) {
         estrategia = std::make_unique<RuteoDijkstra>();
@@ -69,6 +76,8 @@ ResultadoAlternativa SistemaRed::calcularAlternativa(const std::string& pOrigen,
     if (origen < 0 || destino < 0) {
         return ResultadoAlternativa();
     }
+    // Los puentes hacen falta para elegir la arista critica "por puente" y
+    // para saber si al quitarla no existe alternativa.
     ResultadoCriticos criticos = analizarCriticos();
     return buscadorAlternativa.buscar(grafo, *estrategia, origen, destino, pCriterio,
                                       pCriterioCritico, criticos);

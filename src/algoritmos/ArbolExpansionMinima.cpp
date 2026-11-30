@@ -1,3 +1,7 @@
+// ============================================================
+// ArbolExpansionMinima.cpp  -  implementacion de Kruskal
+// ============================================================
+
 #include "algoritmos/ArbolExpansionMinima.h"
 
 #include <algorithm>

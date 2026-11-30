@@ -1,3 +1,10 @@
+// ReportesRed.h - top-k de elementos criticos y texto de los reportes de la
+// red: recorridos, componentes, puentes y articulaciones, MST y cierres.
+//
+// Solo trabaja con resultados ya calculados; no ejecuta ningun algoritmo.
+// El texto se arma con columnas alineadas para verse en la fuente de ancho
+// fijo del area de reportes.
+
 #ifndef REPORTESRED_H
 #define REPORTESRED_H
 
@@ -8,19 +15,20 @@
 #include "algoritmos/Resultados.h"
 #include "modelo/Grafo.h"
 
-// Top-k de elementos criticos y texto de los reportes de la red
-// (recorridos, componentes, criticos, MST y desvios).
-// Solo trabaja con resultados ya calculados, no ejecuta algoritmos.
 class ReportesRed {
 public:
-    // Puntos de articulacion ordenados por grado de mayor a menor. Pares (vertice, grado)
+    // Los k puntos de articulacion mas criticos: ordenados por grado de mayor
+    // a menor, porque un vertice con mas conexiones afecta a mas tramos.
+    // Devuelve pares (vertice, grado).
     std::vector<std::pair<int, int>> topVerticesCriticos(const Grafo& pGrafo,
                                                          const ResultadoCriticos& pCriticos,
                                                          int pK) const;
 
-    // Puentes ordenados por tamanoMenor de mayor a menor
+    // Los k puentes mas criticos: ordenados por el tamano de la parte que
+    // queda aislada al quitarlos (tamanoMenor), de mayor a menor.
     std::vector<InfoPuente> topPuentesCriticos(const ResultadoCriticos& pCriticos, int pK) const;
 
+    // Textos de cada reporte, listos para mostrar.
     std::string textoRecorrido(const Grafo& pGrafo, const std::vector<int>& pOrden) const;
     std::string textoComponentes(const Grafo& pGrafo,
                                  const ResultadoComponentes& pComponentes) const;

@@ -1,3 +1,15 @@
+// VentanaPrincipal.h - la ventana del programa.
+//
+// Distribucion:
+//   - izquierda: pestanas con los paneles (Conectividad, Ruteo, MST, Cierres
+//     y Reportes);
+//   - derecha arriba: el mapa del grafo (VistaGrafo);
+//   - derecha abajo: el area de texto donde salen los reportes.
+//
+// El menu Archivo permite cargar los CSV y mostrar el grafo como texto.
+// La ventana solo arma la interfaz y conecta las senales de los paneles con
+// el mapa y con el area de texto; no hace calculos.
+
 #ifndef VENTANAPRINCIPAL_H
 #define VENTANAPRINCIPAL_H
 
@@ -10,10 +22,6 @@
 #include "gui/VistaGrafo.h"
 #include "servicios/SistemaRed.h"
 
-// Ventana principal. A la izquierda las pestanas con los paneles, a la derecha
-// el mapa del grafo y abajo el area de texto donde salen los reportes.
-// Solo arma la ventana y conecta las senales de los paneles con el mapa y el texto.
-// Compartido, ya viene completo.
 class VentanaPrincipal : public QMainWindow {
     Q_OBJECT
 
@@ -21,6 +29,8 @@ public:
     explicit VentanaPrincipal(QWidget* pPadre = nullptr);
 
 private slots:
+    // Pide vertices.csv y aristas.csv. Si la carga falla muestra los errores;
+    // si sale bien dibuja el grafo y actualiza los combos de todos los paneles.
     void alCargarDatos();
     void alMostrarGrafoTexto();
     void alMostrarTexto(const QString& pTexto);
@@ -29,9 +39,10 @@ private slots:
 private:
     void construirMenu();
     void construirLayout();
+    // Agrega una pestana y conecta sus senales con el mapa y el area de texto.
     void agregarPanel(PanelBase* pPanel, const QString& pTitulo);
 
-    SistemaRed sistema;
+    SistemaRed sistema;   // la logica del programa, compartida por los paneles
     VistaGrafo* vista = nullptr;
     QPlainTextEdit* salida = nullptr;
     QTabWidget* pestanas = nullptr;
