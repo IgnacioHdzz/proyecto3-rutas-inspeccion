@@ -1,3 +1,7 @@
+// ============================================================
+// BuscadorRutaAlternativa.cpp  -  ruta alternativa evitando la arista critica
+// ============================================================
+
 #include "algoritmos/BuscadorRutaAlternativa.h"
 
 ResultadoAlternativa BuscadorRutaAlternativa::buscar(Grafo& pGrafo,
@@ -10,11 +14,14 @@ ResultadoAlternativa BuscadorRutaAlternativa::buscar(Grafo& pGrafo,
     resultado.principal = pEstrategia.calcularRuta(pGrafo, pOrigen, pDestino, pCriterio);
     resultado.alternativa.algoritmo = pEstrategia.getNombre();
 
+    // Si no hay ruta principal, o el origen es igual al destino, no hay
+    // ninguna arista que quitar.
     if (!resultado.principal.encontrada || resultado.principal.aristas.empty()) {
         return resultado;
     }
 
-    // Si se pidio por puente y la ruta no tiene, se usa por peso
+    // Se elige la arista mas critica. Si se pidio por puente y la ruta no
+    // pasa por ningun puente, se usa la de mayor peso.
     int critica = -1;
     if (pCriterioCritico == CriterioCritico::POR_PUENTE) {
         critica = elegirPorPuente(resultado.principal, pCriticos);
@@ -24,13 +31,16 @@ ResultadoAlternativa BuscadorRutaAlternativa::buscar(Grafo& pGrafo,
     }
     resultado.aristaEvitada = critica;
 
-    // Si es puente no existe alternativa
+    // Un puente es la unica conexion entre dos partes de la red. Si se quita,
+    // no hay otra forma de llegar, asi que ni siquiera se recalcula.
     if (esPuente(critica, pCriticos)) {
         resultado.aristaEraPuente = true;
         return resultado;
     }
 
-    // setHabilitada y no cerrarArista, porque tiene que funcionar aunque no sea cerrable
+    // Se quita la arista solo mientras se recalcula y despues se deja como
+    // estaba. Se usa setHabilitada y no cerrarArista porque cerrarArista no deja
+    // quitar aristas que no son cerrables, y aqui es solo una simulacion.
     Arista& arista = pGrafo.getArista(critica);
     bool estabaHabilitada = arista.estaHabilitada();
     arista.setHabilitada(false);

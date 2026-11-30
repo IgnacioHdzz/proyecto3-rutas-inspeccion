@@ -1,9 +1,15 @@
+// Vertice.h - un punto de la red de infraestructura del campus.
+// Puede ser un edificio, una subestacion, un cruce, un tanque de agua, etc.
+// Cada vertice sale de una linea de vertices.csv y guarda sus columnas:
+//   id, name, x, y, type, priority
+// Las coordenadas x, y sirven para dibujar el grafo y para la heuristica de A*.
+// Esta clase solo guarda datos; no tiene logica.
+
 #ifndef VERTICE_H
 #define VERTICE_H
 
 #include <string>
 
-// Punto de la red (edificio, subestacion, cruce...). Solo guarda datos.
 class Vertice {
 public:
     Vertice(const std::string& pId, const std::string& pNombre, double pX, double pY,
@@ -18,12 +24,12 @@ public:
     const std::string& getPrioridad() const { return prioridad; }
 
 private:
-    std::string id;
-    std::string nombre;
+    std::string id;          // identificador unico, por ejemplo "A"
+    std::string nombre;      // nombre para mostrar, por ejemplo "Edificio A"
     double x;
     double y;
-    std::string tipo;
-    std::string prioridad;
+    std::string tipo;        // edificio, critico, cruce...
+    std::string prioridad;   // alta, media o baja
 };
 
 #endif

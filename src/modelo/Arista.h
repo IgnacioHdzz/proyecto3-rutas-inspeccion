@@ -1,13 +1,27 @@
+// Arista.h - una conexion entre dos vertices de la red (calle, pasarela,
+// tuberia, cableado...). Cada arista sale de una linea de aristas.csv.
+//
+// Guarda los extremos como indices dentro del Grafo (0, 1, 2...) y no como
+// ids de texto. Asi los algoritmos trabajan con vectores en vez de buscar
+// textos en un mapa cada vez.
+//
+// Datos importantes:
+//   - unSentido (oneway): si es true, solo se puede ir de origen a destino.
+//   - cerrable (can_close): si la arista se puede cerrar en una simulacion.
+//   - habilitada: false mientras la arista esta cerrada. Cerrar una arista es
+//     solo apagar esta bandera, asi no hay que copiar ni modificar el grafo.
+
 #ifndef ARISTA_H
 #define ARISTA_H
 
-// Criterio con el que se mide el costo de recorrer una arista (D3)
+// Con que se mide lo que "cuesta" recorrer una arista.
+// Los algoritmos reciben este valor, asi una sola implementacion sirve
+// para calcular la ruta mas rapida o la mas corta.
 enum class CriterioPeso { TIEMPO, DISTANCIA };
 
-// Conexion entre dos vertices (calle, tuberia, cableado...).
-// Guarda los indices de sus extremos dentro del Grafo, no los ids de texto.
 class Arista {
 public:
+    // Toda arista empieza habilitada (abierta).
     Arista(int pOrigen, int pDestino, double pLongitud, double pVelocidad,
            bool pUnSentido, bool pCerrable)
         : origen(pOrigen), destino(pDestino), longitud(pLongitud), velocidad(pVelocidad),
@@ -22,23 +36,25 @@ public:
     bool estaHabilitada() const { return habilitada; }
     void setHabilitada(bool pHabilitada) { habilitada = pHabilitada; }
 
-    // Tiempo de recorrido, longitud / velocidad
+    // Tiempo que toma recorrer la arista: longitud / velocidad.
     double getTiempo() const;
 
-    // Costo segun el criterio elegido
+    // Costo de la arista segun el criterio: el tiempo o la longitud.
     double getPeso(CriterioPeso pCriterio) const;
 
-    // Dado un extremo devuelve el otro. Util al recorrer el grafo sin direccion
+    // Recibe uno de los extremos y devuelve el otro. Si se le pasa el origen
+    // devuelve el destino y al reves. Si el vertice no es extremo devuelve -1.
+    // Se usa al recorrer el grafo para "cruzar" la arista.
     int getOtroExtremo(int pVertice) const;
 
 private:
-    int origen;
-    int destino;
-    double longitud;
-    double velocidad;
-    bool unSentido;   // oneway del CSV, solo se puede ir de origen a destino
-    bool cerrable;    // can_close del CSV
-    bool habilitada;  // false cuando la arista esta cerrada (D5)
+    int origen;          // indice del vertice u
+    int destino;         // indice del vertice v
+    double longitud;     // length
+    double velocidad;    // speed_limit
+    bool unSentido;      // oneway
+    bool cerrable;       // can_close
+    bool habilitada;     // false cuando esta cerrada
 };
 
 #endif

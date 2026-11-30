@@ -1,11 +1,18 @@
+// ============================================================
+// Grafo.cpp  -  implementacion de la clase Grafo
+// ============================================================
+
 #include "modelo/Grafo.h"
 
 #include <sstream>
 
 int Grafo::agregarVertice(const Vertice& pVertice) {
+    // Un id repetido no se agrega. El CargadorCSV ya lo reporta como error.
     if (indicePorId.count(pVertice.getId()) > 0) {
         return -1;
     }
+    // El indice del vertice nuevo es la posicion donde va a quedar.
+    // Tambien se le crea su lista de adyacencia, vacia por ahora.
     int indice = static_cast<int>(vertices.size());
     vertices.push_back(pVertice);
     adyacencia.emplace_back();
@@ -23,7 +30,9 @@ int Grafo::agregarArista(const Arista& pArista) {
     int indice = static_cast<int>(aristas.size());
     aristas.push_back(pArista);
 
-    // Se registra en ambos extremos aunque sea de un sentido
+    // La arista se anota en los dos extremos aunque sea de un solo sentido.
+    // Quien decide si se puede salir por ella es getAristasSalientes.
+    // Si es un lazo (origen == destino) se anota una sola vez.
     adyacencia[origen].push_back(indice);
     if (destino != origen) {
         adyacencia[destino].push_back(indice);
@@ -44,9 +53,10 @@ std::vector<int> Grafo::getAristasSalientes(int pVertice) const {
     for (int indice : adyacencia.at(pVertice)) {
         const Arista& arista = aristas[indice];
         if (!arista.estaHabilitada()) {
-            continue;
+            continue;   // las cerradas no se pueden usar
         }
-        // Si es de un sentido solo sale desde el origen
+        // Una arista de un solo sentido solo se puede tomar desde su origen.
+        // Ejemplo: D-F es de D hacia F, asi que desde F no sale.
         if (arista.esUnSentido() && arista.getOrigen() != pVertice) {
             continue;
         }
@@ -56,6 +66,7 @@ std::vector<int> Grafo::getAristasSalientes(int pVertice) const {
 }
 
 std::vector<int> Grafo::getAristasIncidentes(int pVertice) const {
+    // Igual que las salientes pero sin mirar la direccion.
     std::vector<int> incidentes;
     for (int indice : adyacencia.at(pVertice)) {
         if (aristas[indice].estaHabilitada()) {
@@ -75,7 +86,7 @@ bool Grafo::cerrarArista(int pIndice) {
     }
     Arista& arista = aristas[pIndice];
     if (!arista.esCerrable()) {
-        return false;
+        return false;   // el CSV dice que esta arista no se puede cerrar
     }
     arista.setHabilitada(false);
     return true;
@@ -115,6 +126,10 @@ std::string Grafo::toTexto() const {
     std::ostringstream texto;
     texto << "Grafo con " << getCantidadVertices() << " vertices y "
           << getCantidadAristas() << " aristas\n";
+
+    // Una linea por vertice con todas las aristas que lo tocan.
+    // Las de un solo sentido dicen si salen de ese vertice o solo llegan a el,
+    // y las cerradas se marcan como "cerrada".
     for (int v = 0; v < getCantidadVertices(); v++) {
         texto << vertices[v].getId() << " (" << vertices[v].getNombre() << "):";
         bool primera = true;

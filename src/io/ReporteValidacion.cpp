@@ -1,14 +1,17 @@
+// ============================================================
+// ReporteValidacion.cpp  -  implementacion del reporte de carga
+// ============================================================
+
 #include "io/ReporteValidacion.h"
 
 #include <sstream>
 
 void ReporteValidacion::agregarError(const std::string& pArchivo, int pLinea,
                                      const std::string& pMensaje) {
-    // Linea 0: error del archivo completo
     if (pLinea > 0) {
         errores.push_back(pArchivo + " linea " + std::to_string(pLinea) + ", " + pMensaje);
     } else {
-        errores.push_back(pArchivo + ", " + pMensaje);
+        errores.push_back(pArchivo + ", " + pMensaje);   // error de todo el archivo
     }
 }
 
@@ -22,6 +25,8 @@ bool ReporteValidacion::esValido() const {
 
 std::string ReporteValidacion::toTexto() const {
     std::ostringstream texto;
+
+    // Primero el resultado de la carga y la lista de errores, uno por linea.
     if (esValido()) {
         texto << "Carga exitosa.\n";
     } else {
@@ -31,6 +36,8 @@ std::string ReporteValidacion::toTexto() const {
             texto << "  - " << error << "\n";
         }
     }
+
+    // Despues las advertencias, si hay.
     if (!advertencias.empty()) {
         texto << "Advertencias:\n";
         for (const std::string& advertencia : advertencias) {

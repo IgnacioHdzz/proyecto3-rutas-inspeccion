@@ -1,9 +1,14 @@
+// ============================================================
+// PanelRuteo.cpp  -  pestana de ruteo de la interfaz
+// ============================================================
+
 #include "gui/PanelRuteo.h"
 
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QVBoxLayout>
 
+// Colores con que se resaltan las rutas en el mapa.
 namespace {
 const QColor COLOR_RUTA(40, 110, 220);
 const QColor COLOR_ALTERNATIVA(230, 130, 30);
@@ -29,6 +34,7 @@ void PanelRuteo::construirControles() {
     botonRuta = new QPushButton("Calcular ruta optima");
     botonAlternativa = new QPushButton("Calcular ruta alternativa");
 
+    // Dos grupos: uno para la ruta optima y otro para la alternativa.
     QGroupBox* grupoRuta = new QGroupBox("Ruta optima");
     QFormLayout* formulario = new QFormLayout(grupoRuta);
     formulario->addRow("Origen", comboOrigen);
@@ -54,6 +60,7 @@ void PanelRuteo::construirControles() {
 void PanelRuteo::actualizar() {
     llenarComboVertices(comboOrigen);
     llenarComboVertices(comboDestino);
+    // El destino empieza en el ultimo vertice para que no quede igual al origen.
     if (comboDestino->count() > 1) {
         comboDestino->setCurrentIndex(comboDestino->count() - 1);
     }
@@ -64,6 +71,7 @@ void PanelRuteo::alCalcularRuta() {
         emit textoGenerado("Primero cargue los datos desde Archivo > Cargar CSV.");
         return;
     }
+    // Se pasa a SistemaRed lo que el usuario eligio en los combos.
     sistema.setAlgoritmo(comboAlgoritmo->currentIndex() == 0 ? AlgoritmoRuteo::DIJKSTRA
                                                              : AlgoritmoRuteo::A_ESTRELLA);
     CriterioPeso criterio =
@@ -71,6 +79,7 @@ void PanelRuteo::alCalcularRuta() {
     ResultadoRuta ruta =
         sistema.calcularRuta(idSeleccionado(comboOrigen), idSeleccionado(comboDestino), criterio);
 
+    // Se limpia lo que hubiera en el mapa, se pinta la ruta y se muestra el reporte.
     emit resaltadoLimpiado();
     emit aristasResaltadas(ruta.aristas, COLOR_RUTA);
     emit verticesResaltados(ruta.vertices, COLOR_RUTA);
@@ -95,7 +104,8 @@ void PanelRuteo::alCalcularAlternativa() {
     ResultadoAlternativa resultado = sistema.calcularAlternativa(
         idSeleccionado(comboOrigen), idSeleccionado(comboDestino), criterio, criterioCritico);
 
-    // Principal en azul, alternativa en naranja y la arista quitada en rojo
+    // Principal en azul, alternativa en naranja y la arista quitada en rojo.
+    // Se pintan en ese orden para que los tramos compartidos queden en naranja.
     emit resaltadoLimpiado();
     emit aristasResaltadas(resultado.principal.aristas, COLOR_RUTA);
     emit verticesResaltados(resultado.principal.vertices, COLOR_RUTA);
