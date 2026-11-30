@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "algoritmos/ArbolExpansionMinima.h"
 #include "algoritmos/BuscadorRutaAlternativa.h"
 #include "algoritmos/EstrategiaRuteo.h"
 #include "algoritmos/Recorridos.h"
@@ -13,6 +14,7 @@
 #include "modelo/Grafo.h"
 #include "servicios/ReportesRed.h"
 #include "servicios/ReportesRuteo.h"
+#include "servicios/SimuladorCierres.h"
 
 enum class AlgoritmoRuteo { DIJKSTRA, A_ESTRELLA };
 
@@ -32,6 +34,7 @@ public:
     // Conectividad
     std::vector<int> recorrer(const std::string& pOrigen, bool pUsarBFS) const;
     ResultadoComponentes calcularComponentes(bool pUsarBFS) const;
+    ResultadoCriticos analizarCriticos() const;
 
     // Ruteo. Cambiar el algoritmo cambia la estrategia que usan ruta, alternativa y cierres
     void setAlgoritmo(AlgoritmoRuteo pAlgoritmo);
@@ -41,6 +44,15 @@ public:
                                              const std::string& pDestino,
                                              CriterioPeso pCriterio,
                                              CriterioCritico pCriterioCritico);
+
+    // Cobertura minima
+    ResultadoMST calcularMST(CriterioPeso pCriterio) const;
+
+    // Cierres. Usan la estrategia de ruteo elegida con setAlgoritmo
+    ResultadoDesvio simularCierres(const std::string& pOrigen, const std::string& pDestino,
+                                   CriterioPeso pCriterio, const std::vector<int>& pAristas,
+                                   std::string& pMensaje);
+    void abrirTodas();
 
     // Reportes
     const ReportesRed& getReportesRed() const { return reportesRed; }
@@ -54,6 +66,8 @@ private:
     CargadorCSV cargador;
     Recorridos recorridos;
     BuscadorRutaAlternativa buscadorAlternativa;
+    ArbolExpansionMinima arbolMinimo;
+    SimuladorCierres simulador;
     ReportesRed reportesRed;
     ReportesRuteo reportesRuteo;
 };

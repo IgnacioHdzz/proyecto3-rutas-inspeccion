@@ -6,9 +6,11 @@
 #include <QMessageBox>
 #include <QSplitter>
 
+#include "gui/PanelCierres.h"
 #include "gui/PanelConectividad.h"
+#include "gui/PanelMST.h"
+#include "gui/PanelReportes.h"
 #include "gui/PanelRuteo.h"
-
 
 VentanaPrincipal::VentanaPrincipal(QWidget* pPadre) : QMainWindow(pPadre) {
     setWindowTitle("Rutas de inspeccion y puntos criticos");
@@ -17,8 +19,11 @@ VentanaPrincipal::VentanaPrincipal(QWidget* pPadre) : QMainWindow(pPadre) {
     construirLayout();
 
     // Cada panel se agrega aqui con agregarPanel cuando su parte este lista
-    agregarPanel(new PanelRuteo(sistema), "Ruteo");
     agregarPanel(new PanelConectividad(sistema), "Conectividad");
+    agregarPanel(new PanelRuteo(sistema), "Ruteo");
+    agregarPanel(new PanelMST(sistema), "MST");
+    agregarPanel(new PanelCierres(sistema), "Cierres");
+    agregarPanel(new PanelReportes(sistema), "Reportes");
 }
 
 void VentanaPrincipal::construirMenu() {

@@ -1,5 +1,6 @@
 #include "servicios/SistemaRed.h"
 
+#include "algoritmos/AnalizadorCriticos.h"
 #include "algoritmos/RuteoAEstrella.h"
 #include "algoritmos/RuteoDijkstra.h"
 
@@ -35,6 +36,12 @@ ResultadoComponentes SistemaRed::calcularComponentes(bool pUsarBFS) const {
     return pUsarBFS ? recorridos.componentesBFS(grafo) : recorridos.componentesDFS(grafo);
 }
 
+ResultadoCriticos SistemaRed::analizarCriticos() const {
+    // Tarjan guarda estado interno durante el DFS, por eso se crea uno por consulta
+    AnalizadorCriticos analizador;
+    return analizador.analizar(grafo);
+}
+
 void SistemaRed::setAlgoritmo(AlgoritmoRuteo pAlgoritmo) {
     if (pAlgoritmo == AlgoritmoRuteo::DIJKSTRA) {
         estrategia = std::make_unique<RuteoDijkstra>();
@@ -62,8 +69,29 @@ ResultadoAlternativa SistemaRed::calcularAlternativa(const std::string& pOrigen,
     if (origen < 0 || destino < 0) {
         return ResultadoAlternativa();
     }
-    // TODO cambiar por analizarCriticos() cuando este Tarjan
-    ResultadoCriticos criticos;
+    ResultadoCriticos criticos = analizarCriticos();
     return buscadorAlternativa.buscar(grafo, *estrategia, origen, destino, pCriterio,
                                       pCriterioCritico, criticos);
+}
+
+ResultadoMST SistemaRed::calcularMST(CriterioPeso pCriterio) const {
+    return arbolMinimo.calcularKruskal(grafo, pCriterio);
+}
+
+ResultadoDesvio SistemaRed::simularCierres(const std::string& pOrigen,
+                                           const std::string& pDestino,
+                                           CriterioPeso pCriterio,
+                                           const std::vector<int>& pAristas,
+                                           std::string& pMensaje) {
+    int origen = grafo.buscarIndice(pOrigen);
+    int destino = grafo.buscarIndice(pDestino);
+    if (origen < 0 || destino < 0) {
+        pMensaje = "Origen o destino invalido.";
+        return ResultadoDesvio();
+    }
+    return simulador.simular(grafo, *estrategia, origen, destino, pCriterio, pAristas, pMensaje);
+}
+
+void SistemaRed::abrirTodas() {
+    grafo.abrirTodas();
 }
